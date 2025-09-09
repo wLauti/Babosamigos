@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>¿Qué babosa sos?</title>
+<style>
+  :root{--bg:#0b1020;--card:#0f1724;--accent:#3db6ff;--muted:#94a3b8;--white:#e6eef6}
+  html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#071026 0%, #0b1320 100%);color:var(--white)}
+  .wrap{max-width:900px;margin:36px auto;padding:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;box-shadow:0 6px 30px rgba(2,6,23,0.7)}
+  header{display:flex;align-items:center;gap:16px}
+  h1{font-size:1.6rem;margin:0}
+  p.lead{margin:6px 0 18px;color:var(--muted)}
+  form{display:grid;gap:18px}
+  .question{background:var(--card);padding:14px;border-radius:10px}
+  .qtitle{font-weight:600;margin-bottom:8px}
+  .options{display:flex;flex-direction:column;gap:8px}
+  label.option{display:flex;align-items:center;gap:12px;cursor:pointer;padding:8px;border-radius:8px;border:1px solid transparent}
+  label.option input{accent-color:var(--accent)}
+  label.option:hover{background:rgba(255,255,255,0.02);border-color:rgba(255,255,255,0.03)}
+  .controls{display:flex;gap:10px;align-items:center;justify-content:flex-end}
+  button{background:var(--accent);color:#022;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+  button.secondary{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+  .result{margin-top:18px;padding:16px;border-radius:10px;background:linear-gradient(90deg, rgba(61,182,255,0.06), rgba(96,165,250,0.02));border:1px solid rgba(61,182,255,0.06)}
+  .slug-name{font-size:1.2rem;font-weight:700;margin:0 0 8px}
+  .slug-desc{margin:0;color:var(--white)}
+  footer{margin-top:18px;color:var(--muted);font-size:0.9rem}
+  @media (max-width:520px){.wrap{margin:12px;padding:16px}}
+</style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <header>
+      <div>
+        <h1>¿Qué babosa sos?</h1>
+        <p class="lead">Cuestionario mixto (personalidad + rasgos biológicos). Contesta honestamente y presioná "Ver resultado".</p>
+      </div>
+    </header>
+
+    <form id="quiz">
+      <!-- Preguntas: cada input radio tiene un value que no se usa directamente.
+           En data-targets ponemos una lista separada por comas con los IDs de babosas a puntuar -->
+      <div class="question" id="q1">
+        <div class="qtitle">1) ¿Te gusta destacar y llamar la atención con tu apariencia?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="a" data-targets="ariolimax,hexabranchus,flabellina,phyllidia,elysia_crispata,elysia_chlorotica"> Sí, colores y tamaño son lo mío</label>
+          <label class="option"><input type="radio" name="q1" value="b" data-targets="glaucus,flabellina,phyllidia"> Sí, pero con colores brillantes y señal de peligro</label>
+          <label class="option"><input type="radio" name="q1" value="c" data-targets="deroceras,arion,limax"> No, prefiero pasar desapercibido</label>
+        </div>
+      </div>
+
+      <div class="question" id="q2">
+        <div class="qtitle">2) ¿Eres adaptable y sobrevives en ambientes cambiantes?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="a" data-targets="deroceras,arion,arion,arion"> Sí, me adapto fácil</label>
+          <label class="option"><input type="radio" name="q2" value="b" data-targets="elysia_crispata,elysia_chlorotica,costasiella"> Sí, incluso aprovechando la luz (cleptoplastia)</label>
+          <label class="option"><input type="radio" name="q2" value="c" data-targets="glaucus,aplysia"> No tanto, prefiero mi nicho</label>
+        </div>
+      </div>
+
+      <div class="question" id="q3">
+        <div class="qtitle">3) ¿Eres más de tierra firme o del mar?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="a" data-targets="ariolimax,limax,arion,deroceras"> Tierra</label>
+          <label class="option"><input type="radio" name="q3" value="b" data-targets="aplysia,glaucus,hexabranchus,flabellina,phyllidia,elysia_crispata,elysia_chlorotica,costasiella"> Mar</label>
+          <label class="option"><input type="radio" name="q3" value="c" data-targets="glaucus,aplysia"> Me da igual, voy donde hay comida</label>
+        </div>
+      </div>
+
+      <div class="question" id="q4">
+        <div class="qtitle">4) ¿Cómo reaccionás cuando te atacan?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="a" data-targets="glaucus,phyllidia"> Uso una defensa clara (veneno, advertencia)</label>
+          <label class="option"><input type="radio" name="q4" value="b" data-targets="aplysia"> Huyo o libero tinta/chemicals y me escondo</label>
+          <label class="option"><input type="radio" name="q4" value="c" data-targets="deroceras,limax"> Contraataco o me escondo entre hojas</label>
+        </div>
+      </div>
+
+      <div class="question" id="q5">
+        <div class="qtitle">5) ¿Sos curioso y aprendés rápido de lo que te rodea?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="a" data-targets="aplysia,elysia_chlorotica,elysia_crispata"> Sí — me adapto y uso lo que encuentro (como cloroplastos)</label>
+          <label class="option"><input type="radio" name="q5" value="b" data-targets="limax,ariolimax"> Moderadamente curioso</label>
+          <label class="option"><input type="radio" name="q5" value="c" data-targets="phyllidia,glaucus"> No mucho, tengo estrategias propias</label>
+        </div>
+      </div>
+
+      <div class="question" id="q6">
+        <div class="qtitle">6) ¿Preferís ser pequeño y adorable o grande y llamativo?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q6" value="a" data-targets="costasiella"> Pequeño y adorable</label>
+          <label class="option"><input type="radio" name="q6" value="b" data-targets="ariolimax,hexabranchus"> Grande y llamativo</label>
+          <label class="option"><input type="radio" name="q6" value="c" data-targets="flabellina,phyllidia,elysia_crispata"> Colorido pero no gigante</label>
+        </div>
+      </div>
+
+      <div class="question" id="q7">
+        <div class="qtitle">7) ¿Te considerás un "depredador" o un "recolector"?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q7" value="a" data-targets="limax"> Depredador (como comer otras babosas/invertebrados)</label>
+          <label class="option"><input type="radio" name="q7" value="b" data-targets="deroceras,arion,ariolimax"> Recolector/herbívoro</label>
+          <label class="option"><input type="radio" name="q7" value="c" data-targets="glaucus,aplysia"> Omnívoro/versátil</label>
+        </div>
+      </div>
+
+      <div class="question" id="q8">
+        <div class="qtitle">8) ¿Preferís vivir solos o en zonas con muchos congéneres?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q8" value="a" data-targets="arion,deroceras"> En comunidad (o donde hay mucha comida)</label>
+          <label class="option"><input type="radio" name="q8" value="b" data-targets="costasiella,flabellina,hexabranchus"> Más solitario</label>
+          <label class="option"><input type="radio" name="q8" value="c" data-targets="ariolimax,elysia_crispata"> Depende del lugar</label>
+        </div>
+      </div>
+
+      <div class="question" id="q9">
+        <div class="qtitle">9) ¿Cuál es tu estrategia favorita para "conseguir energía"?</div>
+        <div class="options">
+          <label class="option"><input type="radio" name="q9" value="a" data-targets="elysia_crispata,elysia_chlorotica,costasiella"> Tomar energía del sol (o usar lo que otros producen)</label>
+          <label class="option"><input type="radio" name="q9" value="b" data-targets="deroceras,arion,ariolimax"> Comer plantas y materia orgánica</label>
+          <label class="option"><input type="radio" name="q9" value="c" data-targets="glaucus,limax,aplysia"> Comer otros animales o presas gelatinosas</label>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="submitBtn">Ver resultado</button>
+        <button type="button" id="resetBtn" class="secondary">Reiniciar</button>
+      </div>
+    </form>
+
+    <div id="resultArea" aria-live="polite"></div>
+
+    <footer>
+      <small>Tipos considerados: babosas terrestres (Ariolimax, Limax, Arion, Deroceras) y marinas/nudibranquios (Aplysia, Glaucus, Hexabranchus, Flabellina, Phyllidia, Elysia spp., Costasiella).</small>
+    </footer>
+  </main>
+
+<script>
+/*
+Mapping de IDs a nombres y descripciones (en español).
+El resultado mostrará el nombre común/sugerido y una breve descripción.
+*/
+const SLUGS = {
+  ariolimax: {
+    name: "Babosa banana (Ariolimax)",
+    desc: "te guta mojar el chinchulin, hidratar el splinter",
+    img: "Babosa_banana.jpg"
+  },
+  limax: {
+    name: "Babosa leopardo (Limax maximus)",
+    desc: "mas virgo que lucca pero chamuyas (nadie sabe porque o como¿?)",
+    img: "Babosa_leopardo.jpg"
+  },
+  arion: {
+    name: "Babosa española / robusta (Arion vulgaris)",
+    desc: "te reproducis facilmente (cojes con gordas feas y trabas lindos)",
+    img: "Babosa_española.jpg"
+  },
+  deroceras: {
+    name: "Babosa gris (Deroceras reticulatum)",
+    desc: "no salis de la cueva ni para comer",
+    img: "Bailarina_gris.jpg"
+  },
+  aplysia: {
+    name: "Liebre de mar / babosa marina (Aplysia californica)",
+    desc: "te crees un piqui blainder pero no matas una mosca",
+    img: "Liebre_de_mar.jpg"
+  },
+  glaucus: {
+    name: "Dragón azul (Glaucus atlanticus)",
+    desc: "un capo",
+    img: "Dragon_azul.jpg"
+  },
+  hexabranchus: {
+    name: "Bailarina española (Hexabranchus sanguineus)",
+    desc: "gordo pero con elegancia",
+    img: "Bailarina_española.jpeg"
+  },
+  flabellina: {
+    name: "Manton español / Flabellina (Flabellina iodinea)",
+    desc: "te vestis bien",
+    img: "Manton_español.jpeg"
+  },
+  phyllidia: {
+    name: "Babosa varicosa (Phyllidia varicosa)",
+    desc: "sos calmo",
+    img: "Babosa_varicosa.jpg"
+  },
+  elysia_crispata: {
+    name: "Lechuga de mar (Elysia crispata)",
+    desc: "le das a todo (no perdonas)",
+    img: "Lechuga_de_mar.jpeg"
+  },
+  elysia_chlorotica: {
+    name: "Babosa esmeralda (Elysia chlorotica)",
+    desc: "sos hermoso 😍",
+    img: "Babosa_esmeralda.jpg"
+  },
+  costasiella: {
+    name: "Oveja de hoja (Costasiella kuroshimae)",
+    desc: "sos una oveja del monton",
+    img: "Oveja_de_hoja.jpg"
+  }
+};
+
+function getAllQuestions() {
+  return Array.from(document.querySelectorAll('.question'));
+}
+
+function gatherAnswers() {
+  // Devuelve array de inputs seleccionados; si falta alguno retorna null
+  const questions = getAllQuestions();
+  const answers = [];
+  for (const q of questions) {
+    const checked = q.querySelector('input[type="radio"]:checked');
+    if (!checked) return null;
+    answers.push(checked);
+  }
+  return answers;
+}
+
+function tallyScores(selectedInputs) {
+  // Inicializa puntuaciones
+  const scores = {};
+  Object.keys(SLUGS).forEach(k => scores[k] = 0);
+
+  // Cada input tiene data-targets con coma-sep IDs
+  selectedInputs.forEach(input => {
+    const targets = (input.dataset.targets || "").split(',').map(s => s.trim()).filter(Boolean);
+    // Sumamos 1 punto a cada target listado
+    targets.forEach(t => { if (scores.hasOwnProperty(t)) scores[t] += 1; });
+  });
+  return scores;
+}
+
+function pickWinner(scores) {
+  // Encuentra el/los máximos
+  let max = -Infinity;
+  Object.values(scores).forEach(v => { if (v > max) max = v; });
+  const winners = Object.keys(scores).filter(k => scores[k] === max);
+  // Si hay empate, elegimos uno al azar entre los max
+  if (winners.length === 0) return null;
+  return winners[Math.floor(Math.random() * winners.length)];
+}
+
+function renderResult(slugId, scores) {
+  const area = document.getElementById('resultArea');
+  if (!slugId) {
+    area.innerHTML = `<div class="result"><p class="slug-desc">No pudimos determinar qué babosa sos. Completa todas las preguntas.</p></div>`;
+    return;
+  }
+  const info = SLUGS[slugId];
+  // Orden simple de las top 3
+  const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const topList = sorted.map(([k,v])=>`<li>${SLUGS[k].name} — ${v} pts</li>`).join('');
+  area.innerHTML = `
+    <div class="result" role="region" aria-label="Resultado del quiz">
+      <p class="slug-name">${info.name}</p>
+      <p class="slug-desc">${info.desc}</p>
+      <img src="${info.img}" alt="${info.name}" height=200>
+      <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+      <strong>Top 3 posibles:</strong>
+      <ul style="margin:8px 0 0 18px;color:var(--muted)">${topList}</ul>
+      <div style="margin-top:12px">
+        <button id="resultRetake" class="secondary" style="background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;cursor:pointer">Volver a intentar</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('resultRetake').addEventListener('click', () => resetQuiz());
+}
+
+function resetQuiz() {
+  document.getElementById('quiz').reset();
+  document.getElementById('resultArea').innerHTML = '';
+  // Scroll al inicio del quiz
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  const answers = gatherAnswers();
+  if (!answers) {
+    // Mensaje corto y directo (como pediste)
+    alert('Completa todas las preguntas antes de ver el resultado.');
+    return;
+  }
+  const scores = tallyScores(answers);
+  const winner = pickWinner(scores);
+  renderResult(winner, scores);
+  // Llevar al resultado
+  setTimeout(()=> {
+    const area = document.getElementById('resultArea');
+    if (area) area.scrollIntoView({behavior:'smooth'});
+  }, 150);
+});
+
+document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
+// Accessibility: permitir submit con Enter al estar en cualquier radio
+document.getElementById('quiz').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    document.getElementById('submitBtn').click();
+  }
+});
+</script>
+</body>
+</html>
